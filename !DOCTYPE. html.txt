@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>刘明亿 个人作品集 | Portfolio 2026</title>
+  <style>
+    /* CSS RESET & VARIABLES */
+    :root {
+      --bg-dark: #121212;
+      --bg-card: #1e1e1e;
+      --bg-light: #2a2a2a;
+      --text-main: #f5f5f7;
+      --text-muted: #a1a1a6;
+      --accent: #3a6ea5; /* 低饱和深灰蓝 */
+      --accent-hover: #4a82c2;
+      --border: #333333;
+      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(18, 18, 18, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+    }
+    .logo { font-size: 1.2rem; font-weight: 700; letter-spacing: 1px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { font-size: 0.9rem; color: var(--text-muted); transition: color 0.3s; }
+    .nav-links a:hover { color: var(--text-main); }
+
+    /* LAYOUT CONTAINERS */
+    section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      font-size: 2rem; margin-bottom: 2rem; border-left: 4px solid var(--accent);
+      padding-left: 1rem; text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* 1. HERO SECTION (封面) */
+    .hero {
+      min-height: 90vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1rem; }
+    .hero h2 { font-size: 1.5rem; color: var(--accent); font-weight: 400; margin-bottom: 1.5rem; }
+    .hero p { max-width: 600px; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; }
+    .hero-tags { display: flex; gap: 0.8rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .tag { background: var(--bg-card); border: 1px solid var(--border); padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem; }
+    .btn {
+      background: var(--accent); color: #fff; padding: 0.8rem 1.8rem;
+      border-radius: 4px; font-weight: 600; transition: background 0.3s; display: inline-block;
+    }
+    .btn:hover { background: var(--accent-hover); }
+
+    /* 2. ABOUT ME SECTION (关于我) */
+    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+    .profile-card {
+      background: var(--bg-card); padding: 2rem; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .profile-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .profile-info { margin: 1.5rem 0; font-size: 0.9rem; color: var(--text-muted); }
+    .profile-info p { margin-bottom: 0.5rem; }
+    
+    .matrix-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border); padding: 0.8rem; text-align: left; font-size: 0.9rem;
+    }
+    .matrix-table th { background: var(--bg-light); color: var(--accent); }
+    
+    .highlights-list { list-style: none; margin-top: 1rem; }
+    .highlights-list li { margin-bottom: 0.8rem; position: relative; padding-left: 1.2rem; font-size: 0.95rem; }
+    .highlights-list li::before { content: "■"; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; }
+
+    /* 3. PORTFOLIO GRID (商业摄影 / AIGC / 风光) */
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .portfolio-card {
+      background: var(--bg-card); border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border); transition: transform 0.3s, border-color 0.3s;
+    }
+    .portfolio-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .card-img {
+      width: 100%; height: 200px; background: var(--bg-light);
+      display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.9rem;
+    }
+    .card-body { padding: 1.5rem; }
+    .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .card-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .card-badge {
+      display: inline-block; background: rgba(58, 110, 165, 0.2); color: var(--accent);
+      padding: 0.2rem 0.6rem; border-radius: 3px; font-size: 0.75rem; font-weight: 600;
+    }
+
+    /* 4. HONORS SECTION (荣誉与获奖) */
+    .honor-category { margin-bottom: 2rem; }
+    .honor-category h3 { font-size: 1.1rem; color: var(--accent); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    .honor-item {
+      display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+    .honor-award { color: var(--text-muted); font-size: 0.85rem; }
+
+    /* FOOTER (联系方式与封底) */
+    footer { background: var(--bg-card); border-top: 1px solid var(--border); padding: 4rem 2rem 2rem 2rem; text-align: center; }
+    .footer-content h2 { font-size: 2rem; margin-bottom: 1rem; }
+    .contact-info { display: flex; justify-content: center; gap: 2rem; margin: 2rem 0; flex-wrap: wrap; }
+    .contact-item { font-size: 0.95rem; color: var(--text-muted); }
+    .copyright { font-size: 0.8rem; color: var(--text-muted); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">刘明亿 <span>PORTFOLIO</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#commercial">商业摄影</a></li>
+        <li><a href="#aigc">AIGC项目</a></li>
+        <li><a href="#video">动态影像</a></li>
+        <li><a href="#honors">荣誉经历</a></li>
+        <li><a href="#contact">联系方式</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 1. 封面 -->
+  <section class="hero" id="home">
+    <h>刘明 LIU MINGYI</h1>
+    <h2>摄影创作 · AIGC影像 · 动态视觉</h2>
+    <p>中原工学院摄影专业科班出身，以传统光影功底为基底，聚焦AIGC与商业影像的融合创作。</p>
+    <div class="hero-tags">
+      <span class="tag">意向岗位：AIGC内容创作</span>
+      <span class="tag">商业摄影</span>
+      <span class="tag">视频剪辑</span>
+      <span class="tag">视觉运营</span>
+    </div>
+    <a href="#about" class="btn">了解更多</a>
+  </section>
+
+  <!-- 2. 关于我 -->
+  <section id="about">
+    <h2 class="section-title">关于我 / About Me</h2>
+    <div class="about-grid">
+      <!-- 左侧基础档案 -->
+      <div class="profile-card">
+        <h3>刘明亿</h3>
+        <p style="color: var(--accent); font-size: 0.9rem;">500PX 签约摄影师</p>
+        <div class="profile-info">
+          <p><strong>学历：</strong>中原工学院 摄影专业 本科 (2022-2026)</p>
+          <p><strong>绩点：</strong>GPA 3.7 / 专业排名 Top 5%</p>
+          <p><strong>常驻：</strong>郑州 / 江西</p>
+          <p><strong>电话：</strong>15279623372</p>
+          <p><strong>邮箱：</strong>AIgclc357968@outlook.com</p>
+        </div>
+      </div>
+
+      <!-- 右侧核心优势与能力矩阵 -->
+      <div>
+        <h3 style="margin-bottom: 1rem;">创作自述</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
+          擅长从品牌与传播需求出发，完成从创意策划、视觉生成/实拍到后期全链路的内容落地。作品覆盖商业广告、文旅IP、短剧影像、新闻纪实等多元场景，具备稳定高效的商业项目交付能力。
+        </p>
+
+        <h3 style="margin-bottom: 1rem;">核心能力矩阵</h3>
+        <table class="matrix-table">
+          <tr>
+            <th>板块</th>
+            <th>核心技能</th>
+          </tr>
+          <tr>
+            <td>商业摄影</td>
+            <td>产品静物摄影 / 商业人像精修 / 新闻纪实拍摄 / 三点布光 / 影棚搭建</td>
+          </tr>
+          <tr>
+            <td>动态影像</td>
+            <td>TVC广告全流程 / 纪录片摄制 / 短剧剪辑 / 调色配乐 / 叙事节奏把控</td>
+          </tr>
+          <tr>
+            <td>AIGC创作</td>
+            <td>AI画面生成 / AI视频制作 / AI短剧全链路 / IP形象衍生 / 后期AI优化</td>
+          </tr>
+        </table>
+
+        <h3 style="margin: 1.5rem 0 1rem 0;">履历亮点</h3>
+        <ul class="highlights-list">
+          <li><strong>专业荣誉：</strong>累计斩获国家级赛事金奖、省级二等奖等 8 项行业荣誉。</li>
+          <li><strong>标杆项目：</strong>毕设《方程豹：硬派新生，个性无界》入选《中国摄影》公众号毕业季精选，入展 2026 河南高校毕业设计联展并留校收藏。</li>
+          <li><strong>商业落地：</strong>服务多领域品牌，独立完成 30+ 条商业短片；人像修图累计交付 1200+ 张（准时率 98%）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 商业摄影板块 -->
+  <section id="commercial">
+    <h2 class="section-title">商业摄影 / Commercial Photography</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-card">
+        <div class="card-img">[乐道 L90 汽车静物实拍图]</div>
+        <div class="card-body">
+          <span class="card-badge">汽车商业实拍</span>
+          <div class="card-title">乐道 L90 静物拍摄</div>
+          <div class="card-desc">精准控制车身金属漆面反光与带状高光，展现硬朗车身线条。</div>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="card-img">[趣多多曲奇 商业摄影图]</div>
+        <div class="card-body">
+          <span class="card-badge">食品静物</span>
+          <div class="card-title">趣多多曲奇 商业摄影</div>
+          <div class="card-desc">氛围布光与材质细节捕捉，突出食品诱人质感。</div>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="card-img">[PERRIER巴黎水 商业摄影图]</div>
+        <div class="card-body">
+          <span class="card-badge">饮品特写</span>
+          <div class="card-title">PERRIER 巴黎水</div>
+          <div class="card-desc">高速摄影捕捉气泡与液体冰爽质感。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AIGC核心项目 -->
+  <section id="aigc">
+    <h2 class="section-title">AIGC 核心项目 / AIGC Projects</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-card">
+        <div class="card-img">[微短剧 封面与二维码]</div>
+        <div class="card-body">
+          <span class="card-badge">国赛金奖 / 优秀故事奖</span>
+          <div class="card-title">《山河四省卷王穿到修仙界》微短剧</div>
+          <div class="card-desc"><strong>职责：</strong>全链路 AI 视觉生成与后剪辑。<br>运用 ComfyUI 及 LoRA 训练构建修仙奇幻世界观。</div>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="card-img">[傲娇帝 IP 周边展示图]</div>
+        <div class="card-body">
+          <span class="card-badge">省二等奖</span>
+          <div class="card-title">《傲娇帝》IP 短片与文创周边</div>
+          <div class="card-desc"><strong>职责：</strong>IP 形象衍生与动画宣传片制作。<br>包含全套 IP 文创周边衍生设计。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 动态影像与合集 -->
+  <section id="video">
+    <h2 class="section-title">动态影像 / Video Production</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-card">
+        <div class="card-img">[TVC 视频封面]</div>
+        <div class="card-body">
+          <span class="card-badge">大广赛 省三等奖</span>
+          <div class="card-title">TVC《衣柜里泛黄的白裙》</div>
+          <div class="card-desc">叙事型广告短片，把控镜头调度与色彩调 me。</div>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="card-img">[喜木鹤广告 封面]</div>
+        <div class="card-body">
+          <span class="card-badge">企业大赛 三等奖</span>
+          <div class="card-title">《喜木鹤护眼宝广告》</div>
+          <div class="card-desc">商业产品宣传片全流程摄制。</div>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="card-img">[纪录片 封面]</div>
+        <div class="card-body">
+          <span class="card-badge">纪实/纪录片</span>
+          <div class="card-title">《黄河湿地》风光纪录片</div>
+          <div class="card-desc">自然风光与生态纪实影像创作。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 荣誉与获奖 -->
+  <section id="honors">
+    <h2 class="section-title">荣誉与获奖 / Honors & Awards</h2>
+    
+    <div class="honor-category">
+      <h3>国家级荣誉</h3>
+      <div class="honor-item">
+        <span>2025 老家河南创意摄影大赛</span>
+        <span class="honor-award">国赛 - 金奖</span>
+      </div>
+      <div class="honor-item">
+        <span>中国好创意 | 第二届河马杯大学生微短剧大赛</span>
+        <span class="honor-award">国赛 - 优秀故事奖</span>
+      </div>
+    </div>
+
+    <div class="honor-category">
+      <h3>省级与行业荣誉</h3>
+      <div class="honor-item">
+        <span>第五届创意河南艺术设计大赛</span>
+        <span class="honor-award">数媒类 - 二等奖</span>
+      </div>
+      <div class="honor-item">
+        <span>第 17 届全国大学生广告艺术大赛</span>
+        <span class="honor-award">省 - 三等奖</span>
+      </div>
+      <div class="honor-item">
+        <span>中国·中部人像艺术节</span>
+        <span class="honor-award">三等奖</span>
+      </div>
+      <div class="honor-item">
+        <span>第五届·集美两岸大学生摄影大赛</span>
+        <span class="honor-award">优秀奖</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 封底与联系方式 -->
+  <footer id="contact">
+    <div class="footer-content">
+      <h2>感谢观看 / THANK YOU</h2>
+      <p style="color: var(--text-muted);">期待与您的合作</p>
+      
+      <div class="contact-info">
+        <div class="contact-item"><strong>电话：</strong>15279623372</div>
+        <div class="contact-item"><strong>微信：</strong>liu13145768</div>
+        <div class="contact-item"><strong>邮箱：</strong>AIgclc357968@outlook.com</div>
+      </div>
+
+      <div class="copyright">
+        © 2026 刘明亿 LIU MINGYI. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
